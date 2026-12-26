@@ -1,0 +1,41 @@
+name: cert-console
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: cert_console
+      MYSQL_USER: cert_console
+      MYSQL_PASSWORD: ${CC_MYSQL_PASSWORD:?Run init-compose.sh first}
+      MYSQL_ROOT_PASSWORD: ${CC_MYSQL_ROOT_PASSWORD:?Run init-compose.sh first}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP -h 127.0.0.1 --ssl-mode=REQUIRED -u "$${MYSQL_USER}" -D cert_console -e "SELECT 1" >/dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+  console:
+    build:
+      context: ..
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      CERT_DB_HOST: db
+      CERT_DB_PORT: "3306"
+      CERT_DB_USER: cert_console
+      CERT_DB_PASSWORD: ${CC_MYSQL_PASSWORD:?Run init-compose.sh first}
+      CERT_MASTER_KEY: ${CC_MASTER_KEY:?Run init-compose.sh first}
+      CERT_ADMIN_PASSWORD: ${CC_ADMIN_PASSWORD:?Run init-compose.sh first}
+    ports:
+      - "127.0.0.1:${CC_HTTP_PORT:-18443}:18443"
+    volumes:
+      - console-data:/app/data
+    stop_grace_period: 60s
+volumes:
+  mysql-data:
+  console-data:

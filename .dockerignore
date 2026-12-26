@@ -1,0 +1,17 @@
+**
+!pom.xml
+!src/
+!src/**
+!web/
+!web/src/
+!web/src/**
+!web/index.html
+!web/package.json
+!web/pnpm-lock.yaml
+!web/tsconfig.json
+!web/vite.config.js
+**/.env*
+**/*.pem
+**/*.key
+**/*.cnf
+**/.DS_Store

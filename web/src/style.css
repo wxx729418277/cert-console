@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 text-sm tabular-nums antialiased;
+  }
+  button,
+  summary {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  button:hover {
+    @apply text-teal-700;
+  }
+  input:not([type="checkbox"]),
+  textarea,
+  select {
+    @apply border border-slate-300 bg-white rounded-lg py-2 px-3 min-h-10 min-w-0;
+  }
+  input[type="checkbox"] {
+    @apply accent-teal-700 size-4 align-middle;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-600;
+  }
+  table {
+    @apply w-full text-left whitespace-nowrap;
+  }
+  th {
+    @apply bg-slate-50 font-medium text-slate-500 text-xs py-3 px-5;
+  }
+  td {
+    @apply px-5 py-4 border-t border-slate-100;
+  }
+  small {
+    @apply block mt-1 text-slate-500;
+  }
+  p {
+    @apply text-pretty leading-relaxed;
+  }
+  h1,
+  h2 {
+    @apply text-balance;
+  }
+  [role="alert"] {
+    @apply text-red-700 bg-red-50 p-3 rounded-lg;
+  }
+}
+@layer components {
+  .box {
+    @apply bg-white rounded-2xl border border-slate-200;
+  }
+  .btn,
+  .primary {
+    @apply flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 min-h-10 font-medium whitespace-nowrap;
+  }
+  .primary {
+    @apply bg-teal-700 border-transparent text-white px-4 hover:text-white hover:bg-teal-800;
+  }
+  .overlay {
+    @apply fixed inset-0 bg-slate-950/35;
+  }
+  .panel {
+    @apply fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11/12 max-w-lg bg-white p-6 rounded-2xl shadow-xl max-h-[90dvh] overflow-y-auto;
+  }
+  .badge {
+    @apply text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  .good {
+    @apply bg-teal-50 text-teal-800;
+  }
+  .warn {
+    @apply bg-amber-50 text-amber-800;
+  }
+  .bad {
+    @apply bg-red-50 text-red-700;
+  }
+}

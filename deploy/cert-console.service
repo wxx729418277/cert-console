@@ -1,0 +1,26 @@
+[Unit]
+Description=Cert Console
+After=network-online.target mysql.service mysqld.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cert-console
+Group=cert-console
+WorkingDirectory=/opt/cert-console
+EnvironmentFile=/etc/cert-console/console.env
+ExecStart=/usr/bin/java -jar /opt/cert-console/console.jar --console.dir=/var/lib/cert-console
+StateDirectory=cert-console
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=60
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/cert-console
+
+[Install]
+WantedBy=multi-user.target
